@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-default-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">طَبَق | سوق سوداني لرمضان</title>
+  <meta name="description" content="كركديه وتبلدي وحلو مر وويكة وكسرة وسمبوسة وبخور، مع باقات رمضان جاهزة." data-i18n-attr="content:meta.description">
+  <!-- Preview: kept out of Google. At launch change to "index, follow". -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2A1020">
+  <link rel="canonical" href="https://od-hub225.github.io/tabag-market/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="طَبَق | سوق سوداني لرمضان" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="كركديه وتبلدي وحلو مر وويكة وكسرة وسمبوسة وبخور، مع باقات رمضان جاهزة." data-i18n-attr="content:meta.description">
+  <meta property="og:image" content="https://od-hub225.github.io/tabag-market/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Tabag","alternateName":"طَبَق","url":"https://od-hub225.github.io/tabag-market/"}</script>
+</head>
+<body>
+  <a class="skip" href="#shop" data-i18n="skip">انتقل إلى المنتجات</a>
+  <p id="notice" class="notice" data-i18n="notice">نسخة معاينة</p>
+  <header class="top">
+    <a class="logo" href="#home"><img src="assets/img/icon.png" width="44" height="44" alt=""><span><b data-i18n="brand">طَبَق</b><small data-i18n="brand.sub">سوق سوداني</small></span></a>
+    <form id="find" role="search"><label class="visually-hidden" for="q" data-i18n="search.l">البحث في المنتجات</label>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" maxlength="60" data-i18n-attr="placeholder:search">
+      <button type="button" id="q-x" class="link" hidden data-i18n="clear">مسح</button></form>
+    <nav data-i18n-attr="aria-label:menu"><a href="#packs" data-i18n="nav.packs">باقات رمضان</a><a href="#drinks" data-i18n="nav.drinks">حاسبة الشراب</a><a href="#help" data-i18n="nav.help">الدفع والتوصيل</a><button type="button" data-orders data-i18n="nav.orders">طلباتي</button><button type="button" data-lang data-i18n="lang">English</button></nav>
+    <button type="button" class="bagbtn" data-bag><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2 10H5L3 10ZM8 10l3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3"/></svg><span class="n" hidden>0</span></button>
+    <button type="button" class="menubtn" data-menu data-i18n-attr="aria-label:menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-t">
+        <h1 data-i18n="hero.h">إفطار رمضان السوداني، من السوق إلى صينيتك</h1>
+        <p data-i18n="hero.p"></p>
+        <p class="row"><a class="btn sun" href="#packs" data-i18n="hero.a">اختر باقة رمضان</a><a class="btn line" href="#shop" data-i18n="hero.b">تصفّح السوق</a></p>
+        <p id="left"></p>
+      </div>
+      <div id="plate" class="plate">
+        <div class="metal"></div><div id="hero-food"></div>
+        <canvas id="lid" width="760" height="760" aria-hidden="true"></canvas>
+        <button type="button" id="lift" data-i18n="hero.lid">غطِّ الصينية أو اكشفها</button>
+      </div>
+    </section>
+
+    <section id="packs" class="wrap"><h2 data-i18n="packs.h">باقات رمضان</h2><p class="lead" data-i18n="packs.p"></p><div id="packs-l"></div></section>
+
+    <section id="shop" class="wrap">
+      <div class="cats" id="cats"></div>
+      <div class="bar"><h2 id="shop-h">السوق</h2><span id="shop-n" aria-live="polite"></span><label class="sort"><span data-i18n="sort.l">الترتيب</span><select id="sort"></select></label></div>
+      <div id="subs" class="chips" hidden></div>
+      <div id="grid"></div><p id="none" class="empty" hidden data-i18n="none"></p>
+      <p class="mid"><button type="button" class="btn ghost" id="more" data-i18n="more">اعرض المزيد</button></p>
+    </section>
+
+    <section id="drinks" class="wrap">
+      <div class="dr">
+        <div><h2 data-i18n="dr.h">كم تحتاج من الشراب؟</h2><p class="lead" data-i18n="dr.p"></p><div id="dr-list" class="chips"></div><div id="dr-in"></div><div id="dr-out" aria-live="polite"></div><button type="button" class="btn" id="dr-add" data-i18n="dr.add">أضف الكمية إلى السلة</button></div>
+        <svg id="jug" viewBox="0 0 300 380" aria-hidden="true"><defs><clipPath id="jc"><path d="M62 40h176l-14 74c44 30 52 78 48 128-4 62-34 108-60 118H88c-26-10-56-56-60-118-4-50 4-98 48-128Z"/></clipPath></defs>
+          <g clip-path="url(#jc)"><rect width="300" height="380" fill="#F6E9EE"/><g class="liq"><path d="M-300 0q37-16 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0v420h-600Z"/></g><path d="M58 150c-14 40-12 110 12 160" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="12" stroke-linecap="round"/></g>
+          <path d="M62 40h176l-14 74c44 30 52 78 48 128-4 62-34 108-60 118H88c-26-10-56-56-60-118-4-50 4-98 48-128Z" fill="none" stroke="#2A1020" stroke-width="6" stroke-linejoin="round"/><path d="M52 40h196" stroke="#2A1020" stroke-width="12" stroke-linecap="round"/><path class="zig" d="M74 100l12.5-14 12.5 14 12.5-14 12.5 14 12.5-14 12.5 14 12.5-14 12.5 14 12.5-14 12.5 14 12.5-14 12.5 14" fill="none" stroke="#D9601A" stroke-width="5" stroke-linejoin="round"/></svg>
+      </div>
+    </section>
+
+    <section id="help" class="wrap"><h2 data-i18n="help.h">الدفع والتوصيل</h2>
+      <div class="help"><div><h3 data-i18n="help.pay"></h3><ul id="pay-l"></ul></div><div><h3 data-i18n="help.zone"></h3><ul id="zones"></ul><p class="hint" id="free"></p></div></div>
+      <div class="faq"><details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details><details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details><details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details><details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details></div>
+    </section>
+  </main>
+
+  <footer class="wrap end"><div class="logo"><img src="assets/img/icon.png" width="44" height="44" alt="" loading="lazy"><span><b data-i18n="brand">طَبَق</b><small data-i18n="foot"></small></span></div><p><span data-i18n="foot.tm"></span> © <span id="year"></span> <span data-i18n="brand">طَبَق</span></p></footer>
+
+  <button type="button" id="bar" data-bag hidden><span id="bar-t"></span><b data-i18n="bag">السلة</b></button>
+  <div id="toast" role="status"></div>
+  <dialog id="view" class="sheet" aria-labelledby="view-h"></dialog>
+  <dialog id="bag" class="side" aria-labelledby="bag-h"></dialog>
+  <dialog id="co" class="full" aria-labelledby="co-h"></dialog>
+  <dialog id="orders" class="side" aria-labelledby="or-h"></dialog>
+  <dialog id="menu" class="side" data-i18n-attr="aria-label:menu"><header><b class="h" data-i18n="menu">القائمة</b><button type="button" class="x" data-close data-i18n-attr="aria-label:close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="scroll mlinks"><a href="#packs" data-i18n="nav.packs"></a><a href="#shop" data-i18n="nav.shop"></a><a href="#drinks" data-i18n="nav.drinks"></a><a href="#help" data-i18n="nav.help"></a><button type="button" data-orders data-i18n="nav.orders"></button><button type="button" data-lang data-i18n="lang"></button></div></dialog>
+  <noscript><p class="notice">يحتاج هذا المتجر إلى تفعيل JavaScript. This shop needs JavaScript.</p></noscript>
+  <script src="assets/js/config.js"></script><script src="assets/js/products.js"></script><script src="assets/js/words.js"></script><script src="assets/js/weave.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>
