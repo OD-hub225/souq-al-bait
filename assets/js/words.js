@@ -1,11 +1,11 @@
 /* Every word on the site: key: [Arabic, English] */
 (function () {
   const W = {
-    'meta.title': ['طَبَق | سوق سوداني لرمضان', 'Tabag | A Sudanese market for Ramadan'],
+    'meta.title': ['سوق البيت | منتجات سودانية لرمضان', 'Souq Al Bait | Sudanese goods for Ramadan'],
     'meta.description': ['كركديه وتبلدي وحلو مر وويكة وكسرة وسمبوسة وبخور، مع باقات رمضان جاهزة. الدفع ببطاقة أو إنستاباي أو فودافون كاش أو بنكك أو كاشي أو برافو.', 'Hibiscus, tabaldi, hilu-murr, weka, kisra, samboosa and bakhoor, with ready Ramadan packages. Pay by card, InstaPay, Vodafone Cash, Bankak, Cashi or Bravo.'],
     'notice': ['نسخة معاينة: الأسعار ورسوم التوصيل مبدئية، والطلبات لا تُرسل بعد. تصميم CLICK', 'Preview: prices and delivery fees are provisional and orders are not sent yet. Designed by CLICK'],
     'skip': ['انتقل إلى المنتجات', 'Skip to products'],
-    'brand': ['طَبَق', 'Tabag'], 'brand.sub': ['سوق سوداني', 'Sudanese market'],
+    'brand': ['سوق البيت', 'Souq Al Bait'], 'brand.sub': ['منتجات سودانية', 'Sudanese goods'],
     'nav.packs': ['باقات رمضان', 'Ramadan packages'], 'nav.shop': ['السوق', 'The market'], 'nav.drinks': ['حاسبة الشراب', 'Drink calculator'], 'nav.help': ['الدفع والتوصيل', 'Payment and delivery'], 'nav.orders': ['طلباتي', 'My orders'], 'menu': ['القائمة', 'Menu'], 'lang': ['English', 'العربية'],
     'search': ['ابحث: كركديه، ويكة، صندل…', 'Search: hibiscus, weka, sandal…'], 'search.l': ['البحث في المنتجات', 'Search products'], 'clear': ['مسح', 'Clear'],
     'hero.h': ['إفطار رمضان السوداني، من السوق إلى صينيتك', 'A Sudanese Ramadan iftar, from the market to your tray'],

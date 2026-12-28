@@ -2,7 +2,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)], html = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('tabag.' + k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tabag.' + k, JSON.stringify(v)); } catch (e) {} } };
+  const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('souq.' + k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('souq.' + k, JSON.stringify(v)); } catch (e) {} } };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- language ---------- */
@@ -51,7 +51,7 @@
   const add = (l, quiet) => { const b = copy(BAG), o = b.find((x) => same(x, l)); if (o) o.q = Math.min(MAX, o.q + l.q); else b.push(copy(l)); setBag(b); if (!quiet) { toast(T('added')); bump(); } };
   const qtyOf = (id, s) => (BAG.find((l) => !l.k && l.i === id && l.s === s) || { q: 0 }).q;
   const setQty = (id, s, q) => { const b = copy(BAG), o = b.find((l) => !l.k && l.i === id && l.s === s); if (o) o.q = Math.min(MAX, q); else if (q > 0) b.push({ i: id, s, q }); setBag(b); };
-  addEventListener('storage', (e) => { if (e.key === 'tabag.bag') { BAG = clean(store.get('bag', [])); paintBag(); syncCards(); } });
+  addEventListener('storage', (e) => { if (e.key === 'souq.bag') { BAG = clean(store.get('bag', [])); paintBag(); syncCards(); } });
 
   /* ---------- small helpers ---------- */
   let tt; const TO = $('#toast'), toast = (m, undo) => { const t = TO, host = $$('dialog[open]').pop() || document.body; host.append(t); t.innerHTML = '<span>' + m + '</span>' + (undo ? '<button type="button">' + T('undo') + '</button>' : ''); t.classList.add('on'); if (undo) $('button', t).onclick = () => { undo(); t.classList.remove('on'); }; clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), undo ? 6000 : 2200); };
@@ -184,7 +184,7 @@
   co.addEventListener('click', (e) => { const s = e.target.closest('[data-st]'); if (s) toStep(+s.dataset.st); if (e.target.closest('[data-nocold]')) { setBag(BAG.map((l) => { if (!l.k) return l; const c = copy(l); c.it = c.it.filter((x) => !isCold(x[0])); return c; }).filter((l) => l.k ? l.it.length : !isCold(l.i))); if (BAG.length) paintCo(); else shut(co); }
     const c = e.target.closest('[data-copy]'); if (c && navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(() => { c.textContent = T('ok.copied'); }, () => {}); if (e.target.closest('[data-home]')) { shut(co); go('shop'); } });
   co.addEventListener('submit', async (e) => { e.preventDefault(); if (busy) return; if (!check()) { paintCo(); const b = $('[aria-invalid], .err, .pays input', co); if (b) { b.focus && b.focus(); b.scrollIntoView({ block: 'center' }); } return; } if (st < 3) return toStep(st + 1);
-    const now = new Date(), o = { no: 'T' + now.getFullYear().toString().slice(2) + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(), at: now.toISOString(), lang: L, form: Object.assign({}, F, { phone: digits(F.phone), payerphone: F.gift ? digits(F.payerphone) : '', payer: F.gift ? F.payer : '' }), bag: copy(BAG), sub: sub(), fee: fee(), total: sub() + fee() };
+    const now = new Date(), o = { no: 'S' + now.getFullYear().toString().slice(2) + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(), at: now.toISOString(), lang: L, form: Object.assign({}, F, { phone: digits(F.phone), payerphone: F.gift ? digits(F.payerphone) : '', payer: F.gift ? F.payer : '' }), bag: copy(BAG), sub: sub(), fee: fee(), total: sub() + fee() };
     if (!SHOP.preview) { busy = true; paintCo(); try { const r = await fetch(SHOP.orderEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); if (!SHOP.orderEndpoint || !r.ok) throw 0; } catch (x) { busy = false; err = { send: 'e.send' }; paintCo(); return; } busy = false; }
     store.set('orders', [{ no: o.no, at: o.at, total: o.total, bag: o.bag }].concat(store.get('orders', [])).slice(0, 20)); setBag([]); done(o); });
   const done = (o) => { const p = o.form.pay, a = SHOP.pay[p], safe = /^https:\/\//.test(a);
