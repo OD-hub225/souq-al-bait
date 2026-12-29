@@ -1,7 +1,8 @@
 /* SHOP SETTINGS. The owner edits this file; nothing else needs touching to go live with real numbers. */
 window.SHOP = {
-  preview: true,                 // true: shows the "preview" notice and does not send orders. Set to false at launch.
+  preview: true,                 // true: shows the "preview" notice and does not post orders to orderEndpoint. Set to false at launch.
   orderEndpoint: '',             // address that receives each order as JSON (needed at launch)
+  whatsapp: '201043283224',      // TRIAL: orders open as a ready WhatsApp message to this number (CLICK). Digits only; '' turns it off
   ramadan: { start: '2027-02-08', end: '2027-03-09' },   // expected dates, confirm with the moon sighting
   packageSaving: 0.08,           // 8% off a package that keeps at least 4 different products
   freeDeliveryFrom: 2500,        // EGP, provisional
